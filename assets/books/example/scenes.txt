@@ -1,0 +1,13 @@
+# John Tenniel’s illustrations (public domain), from the Standard Ebooks source
+ch1: https://cdn.jsdelivr.net/gh/standardebooks/lewis-carroll_alices-adventures-in-wonderland@master/src/epub/images/illustration-2.svg
+ch2: https://cdn.jsdelivr.net/gh/standardebooks/lewis-carroll_alices-adventures-in-wonderland@master/src/epub/images/illustration-5.svg
+ch3: https://cdn.jsdelivr.net/gh/standardebooks/lewis-carroll_alices-adventures-in-wonderland@master/src/epub/images/illustration-9.svg
+ch4: https://cdn.jsdelivr.net/gh/standardebooks/lewis-carroll_alices-adventures-in-wonderland@master/src/epub/images/illustration-11.svg
+ch5: https://cdn.jsdelivr.net/gh/standardebooks/lewis-carroll_alices-adventures-in-wonderland@master/src/epub/images/illustration-15.svg
+ch6: https://cdn.jsdelivr.net/gh/standardebooks/lewis-carroll_alices-adventures-in-wonderland@master/src/epub/images/illustration-20.svg
+ch7: https://cdn.jsdelivr.net/gh/standardebooks/lewis-carroll_alices-adventures-in-wonderland@master/src/epub/images/illustration-25.svg
+ch8: https://cdn.jsdelivr.net/gh/standardebooks/lewis-carroll_alices-adventures-in-wonderland@master/src/epub/images/illustration-28.svg
+ch9: https://cdn.jsdelivr.net/gh/standardebooks/lewis-carroll_alices-adventures-in-wonderland@master/src/epub/images/illustration-32.svg
+ch10: https://cdn.jsdelivr.net/gh/standardebooks/lewis-carroll_alices-adventures-in-wonderland@master/src/epub/images/illustration-35.svg
+ch11: https://cdn.jsdelivr.net/gh/standardebooks/lewis-carroll_alices-adventures-in-wonderland@master/src/epub/images/illustration-37.svg
+ch12: https://cdn.jsdelivr.net/gh/standardebooks/lewis-carroll_alices-adventures-in-wonderland@master/src/epub/images/illustration-40.svg

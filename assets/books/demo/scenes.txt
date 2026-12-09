@@ -1,0 +1,3 @@
+ch1: scenes/ch1.svg
+ch2: scenes/ch2.svg
+ch3: scenes/ch3.svg

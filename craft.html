@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How it's made – Quillwick</title>
+<meta name="description" content="How each audio book is drawn, enhanced, animated and voiced.">
+<link rel="icon" id="favicon" type="image/png" href="assets/brand/favicon-white.png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<script src="js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=Ma+Shan+Zheng&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><img class="logo logo-on-dark" src="assets/brand/logo-white.png" alt=""><img class="logo logo-on-light" src="assets/brand/logo-dark.png" alt=""><span class="brand-name">Quillwick</span></a>
+  <nav class="tabs" id="siteNav" aria-label="Sections"><a href="index.html">Library</a><a href="craft.html" aria-current="page">How it's made</a><a href="join.html">Join the sect</a></nav>
+  <div class="hdr-actions"><button class="theme" id="themeBtn" type="button"></button><button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav"><span></span><span></span><span></span></button></div>
+</header>
+<main>
+<section id="tab-craft" class="tab" role="tabpanel" aria-labelledby="t-craft">
+    <h1 class="title">How the books are made</h1>
+    <label class="pick">Book
+      <select id="craftSel"></select>
+    </label>
+
+    <div class="craft-sec" id="flowSec">
+      <h2>From pencil to picture</h2>
+      <ol class="flow" id="flow"></ol>
+    </div>
+
+    <div class="craft-sec" id="drawSec">
+      <h2>Tap a drawing to compare</h2>
+      <p class="lede">Each one was drawn by hand. Tap to swap between my original and the AI version.</p>
+      <div class="draws" id="draws"></div>
+    </div>
+
+    <div class="craft-sec" id="voiceSec">
+      <h2>The voices</h2>
+      <p class="lede" id="voicesNote"></p>
+      <div class="voice narrator" id="narrator"></div>
+      <ul class="voices" id="voices"></ul>
+    </div>
+  </section>
+</main>
+<footer class="foot">A non-profit hobby project. No ads, no sales, no schedule.</footer>
+<script src="js/books.js"></script>
+<script src="js/craft.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+ch1: audio/ch1.wav
+ch2: audio/ch2.wav
+ch3: audio/ch3.wav

@@ -1,0 +1,9 @@
+# Book details. "chN: title" names a chapter.
+title: Demo
+author: Demo Author
+cover: cover.jpg
+artwork: artwork.jpg
+voices-note: Demo voices only. These are placeholder sounds, not real text-to-speech.
+ch1: The Mortal at the Mountain Gate
+ch2: Junior Brothers, Senior Sisters
+ch3: Tribulation Cloud
