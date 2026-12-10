@@ -1,5 +1,5 @@
-# name: audio | role | sample line | face (face defaults to the AI drawing with the same name)
-narrator: voices/narrator.wav | Reads the story and every line of narration. | | artwork.jpg
+# name: audio | role | sample line | face (face defaults to the AI drawing with the same name; the narrator has none)
+narrator: voices/narrator.wav | Reads the story and every line of narration.
 chen-lang: voices/chen-lang.wav | Character voice
 ba-tu: voices/ba-tu.wav | Character voice
 meng-yao: voices/meng-yao.wav | Character voice
