@@ -1,7 +1,0 @@
-# Book details. "chN: title" names a chapter.
-title: Alice in Wonderland
-author: Lewis Carroll
-cover: cover.jpg
-artwork: artwork.jpg
-voices-note: Demo voices only. These are placeholder sounds, not real text-to-speech.
-ch1: Down the Rabbit-Hole

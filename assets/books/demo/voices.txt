@@ -1,8 +1,0 @@
-# name: audio | role | sample line | face (face defaults to the AI drawing with the same name)
-narrator: voices/narrator.wav | Reads the story and every line of narration. | | artwork.jpg
-chen-lang: voices/chen-lang.wav | Character voice
-ba-tu: voices/ba-tu.wav | Character voice
-meng-yao: voices/meng-yao.wav | Character voice
-lian’er: voices/lian-er.wav | Character voice
-xiao-xun: voices/xiao-xun.wav | Character voice
-wei-jiu: voices/wei-jiu.wav | Character voice

@@ -1,2 +1,0 @@
-Meadow Mist: music/mist-pavilion.wav
-Rabbit Hole: music/sword-peak.wav

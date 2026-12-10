@@ -1,5 +1,0 @@
-# Steps shown on "How it's made". Leave a step out and it is skipped.
-hand_drawing: art/chen-lang.jpg
-ai: art/chen-lang-ai.jpg
-gif: process/demo.gif
-video: scenes/alice.mp4

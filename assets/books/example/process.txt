@@ -1,2 +1,0 @@
-# This book only has the hand-drawn step, so "How it's made" shows just that one.
-hand_drawing: https://cdn.jsdelivr.net/gh/standardebooks/lewis-carroll_alices-adventures-in-wonderland@master/src/epub/images/illustration-2.svg

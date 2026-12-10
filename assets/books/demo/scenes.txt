@@ -1,2 +1,0 @@
-# Chapter 1 plays this cartoon video, kept in step with the audio.
-ch1: scenes/alice.mp4
