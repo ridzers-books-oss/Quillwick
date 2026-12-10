@@ -68,11 +68,7 @@
       li.firstChild.addEventListener("click", () => loadChapter(i, true));
       list.append(li);
     });
-    const sel = $("#musicSel");
-    sel.innerHTML = "";
-    (b.music || []).forEach((m, i) => sel.append(el("option", { value: i }, m.name)));
-    $(".music").style.display = (b.music || []).length ? "" : "none";
-    setMusic(0);
+    buildMusicList();
     const stage = $("#stage"), ss = b.sceneStyle || {};
     stage.style.background = ss.background || "";
     stage.style.setProperty("--scene-fit", ss.fit || "cover");
@@ -262,14 +258,64 @@
     });
   });
 
-  /* ---------- Background music ---------- */
-  function setMusic(i) {
-    const m = (st.book.music || [])[i];
+  /* ---------- Background music ----------
+     Every book gets the same shared track(s) from SITE.music, then the book's own music.txt songs,
+     then songs the listener uploaded. Uploads are kept in this browser (IndexedDB) and work in every book. */
+  const MKEY = "quillwick-music", MDB = "quillwick-uploads";
+  const mpick = { get: () => { try { return localStorage.getItem(MKEY) || ""; } catch (_) { return ""; } }, set: v => { try { localStorage.setItem(MKEY, v); } catch (_) {} } };
+  const idb = () => new Promise((res, rej) => {
+    const r = indexedDB.open(MDB, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("songs", { keyPath: "id", autoIncrement: true });
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+  const idbDo = async (mode, fn) => { const db = await idb(); return new Promise((res, rej) => { const t = db.transaction("songs", mode), q = fn(t.objectStore("songs")); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); };
+  let uploads = [];
+  const loadUploads = async () => {
+    try { uploads = (await idbDo("readonly", s => s.getAll())).map(u => ({ id: "u" + u.id, key: u.id, name: "My music: " + u.name, src: URL.createObjectURL(u.blob), mine: true })); } catch (_) { uploads = []; }
+  };
+  st.tracks = [];
+  function buildMusicList(keep) {
+    const shared = (window.SITE.music || []).map((m, i) => ({ id: "s" + i, name: m.name, src: m.src }));
+    const abs = u => new URL(u, location.href).href, taken = new Set(shared.map(m => abs(m.src)));
+    const own = ((st.book && st.book.music) || []).map((m, i) => ({ id: "b" + i, name: m.name, src: m.src })).filter(m => !taken.has(abs(m.src)));
+    st.tracks = [...shared, ...own, ...uploads];
+    const sel = $("#musicSel");
+    sel.innerHTML = "";
+    st.tracks.forEach(t => sel.append(el("option", { value: t.id }, t.name)));
+    $(".music").style.display = "";
+    const want = keep || mpick.get();
+    const t = st.tracks.find(x => x.id === want) || st.tracks[0];
+    if (t) { sel.value = t.id; setMusic(t.id); } else setMusic(null);
+  }
+  function setMusic(id) {
+    const m = st.tracks.find(t => t.id === id);
+    $("#musicDel").hidden = !(m && m.mine);
     if (!m) { bgm.removeAttribute("src"); return; }
-    bgm.src = m.src;
+    if (bgm.getAttribute("src") !== m.src) bgm.src = m.src;
     if (st.musicOn && !voice.paused) bgm.play().catch(() => {});
   }
-  $("#musicSel").addEventListener("change", e => setMusic(+e.target.value));
+  $("#musicSel").addEventListener("change", e => { mpick.set(e.target.value); setMusic(e.target.value); });
+  $("#musicUp").addEventListener("click", () => $("#musicFile").click());
+  $("#musicFile").addEventListener("change", async e => {
+    const files = [...e.target.files].filter(f => f.type.startsWith("audio/") || /\.(mp3|wav|ogg|m4a|aac|flac|opus)$/i.test(f.name));
+    let last = null;
+    for (const f of files) { try { last = await idbDo("readwrite", s => s.add({ name: f.name.replace(/\.[^.]+$/, ""), blob: f })); } catch (_) { alert("Could not save that song in this browser."); } }
+    e.target.value = "";
+    if (last == null) return;
+    await loadUploads();
+    mpick.set("u" + last);
+    buildMusicList("u" + last);
+  });
+  $("#musicDel").addEventListener("click", async () => {
+    const id = $("#musicSel").value, t = st.tracks.find(x => x.id === id);
+    if (!t || !t.mine) return;
+    try { await idbDo("readwrite", s => s.delete(t.key)); } catch (_) {}
+    URL.revokeObjectURL(t.src);
+    mpick.set("");
+    await loadUploads();
+    buildMusicList("");
+  });
+  loadUploads().then(() => { if (st.book) buildMusicList($("#musicSel").value); });
   $("#musicVol").addEventListener("input", e => (bgm.volume = e.target.value / 100));
   bgm.volume = 0.35;
   $("#musicBtn").addEventListener("click", e => {
