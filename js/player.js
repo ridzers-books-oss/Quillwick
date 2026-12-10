@@ -89,6 +89,23 @@
   }
   $("#backBtn").addEventListener("click", closeBook);
 
+  /* ---------- Download the current chapter's audio (desktop) ---------- */
+  $("#dlBtn").addEventListener("click", async e => {
+    const c = st.book && st.book.chapters[st.idx];
+    if (!c || !c.audio) return;
+    e.preventDefault();
+    const ext = (c.audio.split("?")[0].match(/\.(\w{2,4})$/) || [, "mp3"])[1];
+    const name = `${String(st.idx + 1).padStart(2, "0")} ${c.title}`.replace(/[\\/:*?"<>|]/g, "") + "." + ext;
+    try {
+      const r = await fetch(c.audio);
+      if (!r.ok) throw new Error(r.status);
+      const url = URL.createObjectURL(await r.blob());
+      const a = el("a", { href: url, download: name });
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    } catch (_) { window.open(c.audio, "_blank", "noopener"); }   // blocked by CORS or opened as a file: let the browser handle the link
+  });
+
   function loadChapter(i, play, at = 0) {
     const b = st.book, c = b.chapters[i];
     st.idx = i; st.seekTo = at; st.resume = at; st.loading = !!c.audio;
@@ -103,6 +120,8 @@
     else { vid.removeAttribute("src"); vid.load(); vid.hidden = true; img.hidden = !c.scene; img.src = c.scene || st.book.artwork; img.alt = c.title; }
     $("#stageTitle").textContent = `${i + 1}. ${c.title}`;
     $("#nowTitle").textContent = c.title;
+    const dl = $("#dlBtn");
+    if (dl) { dl.hidden = !c.audio; if (c.audio) dl.href = c.audio; }
     $$("#chapters li").forEach((li, n) => li.classList.toggle("on", n === i));
     $("#seek").value = 0; $("#tCur").textContent = "0:00"; $("#tDur").textContent = "0:00";
     updateMeta();
