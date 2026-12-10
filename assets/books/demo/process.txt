@@ -1,0 +1,5 @@
+# Steps shown on "How it's made". Leave a step out and it is skipped.
+hand_drawing: process/linfeng-orig.svg
+ai: process/linfeng-ai.svg
+gif: process/demo.gif
+video: scenes/ch1.svg

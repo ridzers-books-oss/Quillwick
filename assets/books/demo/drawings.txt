@@ -1,0 +1,11 @@
+# "Tap a drawing to compare": my drawing | AI version. Every picture is a 1:1 square.
+chen-lang: art/chen-lang.jpg | art/chen-lang-ai.jpg
+chen-lang-full: art/chen-lang-full.jpg | art/chen-lang-full-ai.jpg
+ba-tu: art/ba-tu.jpg | art/ba-tu-ai.jpg
+ba-tu-full: art/ba-tu-full.jpg | art/ba-tu-full-ai.jpg
+meng-yao: art/meng-yao.jpg | art/meng-yao-ai.jpg
+meng-yao-full: art/meng-yao-full.jpg | art/meng-yao-full-ai.jpg
+lian’er: art/lian-er.jpg | art/lian-er-ai.jpg
+xiao-xun: art/xiao-xun.jpg | art/xiao-xun-ai.jpg
+wei-jiu: art/wei-jiu.jpg | art/wei-jiu-ai.jpg
+wei-jiu-full: art/wei-jiu-full.jpg | art/wei-jiu-full-ai.jpg

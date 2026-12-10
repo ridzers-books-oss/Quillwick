@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build library – Quillwick</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .tool{max-width:640px;margin:3rem auto;padding:0 1.2rem;line-height:1.6}
+  .tool ol{padding-left:1.2rem}
+  .tool code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+  .tool input[type=file]{margin:1rem 0;display:block}
+  #out{white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;font-size:.85rem;opacity:.85}
+</style>
+</head>
+<body>
+<main class="tool">
+  <h1 class="title">Build library.js</h1>
+  <p>Only needed when you open <code>index.html</code> straight from your computer. The hosted site reads the <code>.txt</code> files itself.</p>
+  <ol>
+    <li>Pick your <code>assets/books</code> folder below (the browser may ask to confirm the upload; nothing leaves your computer).</li>
+    <li>Save the downloaded <code>library.js</code> into <code>assets/books/</code>, replacing the old one.</li>
+    <li>Reload <code>index.html</code>.</li>
+  </ol>
+  <input type="file" id="pick" webkitdirectory directory multiple>
+  <div id="out"></div>
+</main>
+<script>
+document.getElementById("pick").addEventListener("change", async e => {
+  const files = [...e.target.files].filter(f => /\.txt$/i.test(f.name));
+  const lib = {};
+  for (const f of files) {
+    const parts = f.webkitRelativePath.split("/");
+    const i = parts.lastIndexOf("books");
+    const rel = (i >= 0 ? parts.slice(i + 1) : parts.slice(1)).join("/");
+    if (rel.split("/").length <= 2) lib[rel] = await f.text();
+  }
+  const keys = Object.keys(lib).sort();
+  const out = document.getElementById("out");
+  if (!keys.length) { out.textContent = "No .txt files found. Pick the assets/books folder."; return; }
+  const js = "/* Made by build-library.html: a copy of every book's .txt files, used when the site is opened as a file. */\nwindow.QUILLWICK_LIBRARY = " + JSON.stringify(lib, keys, 2) + ";\n";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([js], { type: "text/javascript" }));
+  a.download = "library.js"; a.click();
+  const books = [...new Set(keys.filter(k => k.includes("/")).map(k => k.split("/")[0]))];
+  out.textContent = `Saved library.js with ${books.length} book(s): ${books.join(", ")}\nPut it in assets/books/.`;
+});
+</script>
+</body>
+</html>
