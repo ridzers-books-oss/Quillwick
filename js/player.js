@@ -85,6 +85,53 @@
   }
   $("#backBtn").addEventListener("click", closeBook);
 
+  /* ---------- Load a chapter: its audio, its picture or video, its titles ---------- */
+  // loadChapter(index, autoplay, resumeAtSeconds)
+  function loadChapter(i, play, at) {
+    const b = st.book, c = b && b.chapters[i];
+    if (!c) return;
+    st.idx = i;
+    st.resume = at > 0 ? at : 0;
+    st.seekTo = st.resume;
+    st.loading = !!c.audio;                 // stops remember() saving a stale position until the audio is ready
+    st.slides = c.slides || [];
+    st.slideNow = "";
+    $("#nowTitle").textContent = c.title;
+    $("#stageTitle").textContent = c.title;
+    $$("#chapters li").forEach((li, n) => li.classList.toggle("on", n === i));
+    $("#seek").value = 0;
+    $("#tCur").textContent = "0:00";
+    $("#tDur").textContent = "0:00";
+
+    // the stage shows either a looping video that follows the audio, or a picture
+    const img = $("#sceneImg");
+    if (c.video) {
+      img.hidden = true;
+      vid.hidden = false;
+      vid.src = c.video;
+      vid.load();
+    } else {
+      vid.pause();
+      vid.removeAttribute("src");
+      vid.load();
+      vid.hidden = true;
+      img.hidden = false;
+      img.style.opacity = 1;
+      img.src = st.slides.length ? st.slides[0].src : c.scene || b.artwork;
+      if (st.slides.length) st.slideNow = st.slides[0].src;
+    }
+
+    // the narration
+    voice.pause();
+    if (c.audio) { voice.src = c.audio; voice.load(); }
+    else { voice.removeAttribute("src"); voice.load(); }
+    if (play && c.audio) voice.play().catch(() => {});
+
+    updateMeta();
+    remember(st.resume);
+  }
+  voice.addEventListener("error", () => { st.loading = false; });   // a dead audio link must not block saving progress
+
   /* ---------- Several pictures in one chapter follow the audio too ---------- */
   function slideSync() {
     const sl = st.slides || [];
