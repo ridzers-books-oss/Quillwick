@@ -10,7 +10,7 @@ assets/books/my-book/
   cover.jpg      <- the only file that has to be uploaded with the site
   book.txt       title, author, chapter titles
   audio.txt      ch1: https://.../ch1.mp3
-  scenes.txt     ch1: https://.../ch1.mp4   (.mp4/.webm play as video; .gif/.webp/.jpg/.svg show as pictures)
+  scenes.txt     ch1: https://.../ch1.mp4   (.mp4/.webm play as video and follow the audio's play/pause/skip; start a link with `video:` if it has no file extension; .gif/.webp/.jpg/.svg show as pictures)
   text.txt       ch1: A paragraph for captions   (optional, repeat the key per paragraph)
   music.txt      Song name: https://.../song.mp3
   voices.txt     xue-yao: https://.../xue-yao.wav | role | sample line | face image
