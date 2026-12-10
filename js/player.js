@@ -91,7 +91,7 @@
 
   function loadChapter(i, play, at = 0) {
     const b = st.book, c = b.chapters[i];
-    st.idx = i; st.seekTo = at; st.loading = !!c.audio;
+    st.idx = i; st.seekTo = at; st.resume = at; st.loading = !!c.audio;
     remember(at);
     if (c.audio) voice.src = c.audio; else voice.removeAttribute("src");
     const img = $("#sceneImg");
@@ -215,6 +215,32 @@
   voice.addEventListener("ended", () => {
     if ($("#autoplay").checked && st.idx < st.book.chapters.length - 1) loadChapter(st.idx + 1, true);
     else { bgm.pause(); syncUi(); }
+  });
+
+  /* ---------- Keep skipping working on simple web servers ---------- */
+  // Some servers (python -m http.server, for one) can't send part of a file, so every skip would
+  // start the sound or video over. When that happens, load the whole file first, then play that copy.
+  [voice, vid, bgm].forEach(media => {
+    let copy = "";
+    media.addEventListener("loadedmetadata", async () => {
+      const src = media.getAttribute("src") || "";
+      const url = new URL(src, location.href);
+      if (!/^https?:$/.test(url.protocol) || url.origin !== location.origin) return;
+      const s = media.seekable;
+      if (s.length && s.end(s.length - 1) >= media.duration - 1) return;   // skipping already works
+      if (media === voice) st.loading = true;
+      try {
+        const r = await fetch(url.href);
+        if (!r.ok) throw new Error(r.status);
+        const blob = await r.blob();
+        if (media.getAttribute("src") !== src) return;                    // chapter changed meanwhile
+        const playing = !media.paused;
+        if (media === voice) st.seekTo = Math.max(st.resume || 0, voice.currentTime || 0);
+        if (copy) URL.revokeObjectURL(copy);
+        media.src = copy = URL.createObjectURL(blob);
+        if (playing) media.play().catch(() => {});
+      } catch (_) { if (media === voice) st.loading = false; }
+    });
   });
 
   /* ---------- Background music ---------- */
