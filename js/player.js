@@ -14,6 +14,19 @@
     return e;
   };
 
+  /* ---------- Remember where each listener was ---------- */
+  const KEY = "quillwick-progress";
+  const mem = () => { try { return JSON.parse(localStorage.getItem(KEY)) || { last: null, books: {} }; } catch (_) { return { last: null, books: {} }; } };
+  function remember(at) {
+    if (!st.book || (st.loading && at == null)) return;   // don't save while a chapter is still loading
+    const m = mem(), t = at != null ? at : voice.ended ? 0 : voice.currentTime || 0;
+    m.last = st.book.id; m.books[st.book.id] = { i: st.idx, t: Math.floor(t * 10) / 10 };
+    try { localStorage.setItem(KEY, JSON.stringify(m)); } catch (_) {}
+  }
+  const saved = b => { const s = mem().books[b.id]; return s && b.chapters[s.i] ? s : null; };
+  window.addEventListener("pagehide", () => remember());
+  document.addEventListener("visibilitychange", () => { if (document.hidden) remember(); });
+
   /* ---------- Shelf ---------- */
   const shelf = $("#books");
   BOOKS.forEach(b => {
@@ -32,7 +45,9 @@
     picks.append(li);
   });
   const beginBtn = $("#beginBtn");
-  if (BOOKS.length) beginBtn.addEventListener("click", () => openBook(BOOKS[0])); else beginBtn.hidden = true;
+  const lastBook = BOOKS.find(b => b.id === mem().last);
+  if (lastBook) beginBtn.textContent = "Continue Listening";
+  if (BOOKS.length) beginBtn.addEventListener("click", () => openBook(lastBook || BOOKS[0])); else beginBtn.hidden = true;
 
   /* ---------- Player ---------- */
   function openBook(b) {
@@ -56,21 +71,23 @@
     const stage = $("#stage"), ss = b.sceneStyle || {};
     stage.style.background = ss.background || "";
     stage.style.setProperty("--scene-fit", ss.fit || "cover");
-    loadChapter(0, true);
+    const s = saved(b);
+    loadChapter(s ? s.i : 0, true, s ? s.t : 0);
     window.scrollTo({ top: 0 });
   }
 
   function closeBook() {
-    voice.pause(); bgm.pause(); st.asr = null;
+    voice.pause(); bgm.pause(); st.asr = null; remember();
     $("#player").hidden = true;
     $("#shelf").hidden = false;
     $("#hero").hidden = false;
   }
   $("#backBtn").addEventListener("click", closeBook);
 
-  function loadChapter(i, play) {
+  function loadChapter(i, play, at = 0) {
     const b = st.book, c = b.chapters[i];
-    st.idx = i;
+    st.idx = i; st.seekTo = at; st.loading = !!c.audio;
+    remember(at);
     if (c.audio) voice.src = c.audio; else voice.removeAttribute("src");
     const img = $("#sceneImg");
     vid.pause();
@@ -199,15 +216,20 @@
 
   /* ---------- Voice events ---------- */
   voice.addEventListener("play", () => { syncUi(); if (st.musicOn) bgm.play().catch(() => {}); });
-  voice.addEventListener("pause", () => { syncUi(); if (!voice.ended) bgm.pause(); });
-  voice.addEventListener("loadedmetadata", () => { $("#tDur").textContent = fmt(voice.duration); timeCues(); });
+  voice.addEventListener("pause", () => { syncUi(); if (!voice.ended) { bgm.pause(); remember(); } });
+  voice.addEventListener("loadedmetadata", () => {
+    $("#tDur").textContent = fmt(voice.duration);
+    if (st.seekTo > 0 && voice.duration) voice.currentTime = st.seekTo < voice.duration - 3 ? st.seekTo : 0;
+    st.seekTo = 0; st.loading = false;
+    timeCues();
+  });
   let lastPos = 0;
   voice.addEventListener("timeupdate", () => {
     if (voice.duration) $("#seek").value = (voice.currentTime / voice.duration) * 1000;
     $("#tCur").textContent = fmt(voice.currentTime);
     updateCaption();
     vidSeek(false);
-    if (Date.now() - lastPos > 1000) { lastPos = Date.now(); updatePos(); }
+    if (Date.now() - lastPos > 1000) { lastPos = Date.now(); updatePos(); remember(); }
   });
   $("#seek").addEventListener("input", e => { if (voice.duration) voice.currentTime = (e.target.value / 1000) * voice.duration; });
   voice.addEventListener("ended", () => {
