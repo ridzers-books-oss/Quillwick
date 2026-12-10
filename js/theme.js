@@ -100,3 +100,11 @@
 
   });
 })();
+
+/* PWA: register the service worker (needed by PWABuilder) */
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+
+/* logo can't be dragged (Firefox ignores the CSS rule for links) */
+document.addEventListener("dragstart", e => { if (e.target.closest && e.target.closest(".brand, .logo")) e.preventDefault(); });
