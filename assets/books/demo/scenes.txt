@@ -1,0 +1,5 @@
+# Chapter 1 shows these pictures in turn while the audio plays.
+ch1: scenes/a_1.jpg
+ch1: scenes/a_2.jpg
+ch1: scenes/a_3.jpg
+ch1: scenes/a_4.jpg

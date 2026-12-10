@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Library – Quillwick</title>
+<meta name="description" content="Audio books with illustrated scenes, chapters and background music.">
+<link rel="icon" id="favicon" type="image/png" href="assets/brand/favicon-white.png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<script src="js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&family=Ma+Shan+Zheng&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><img class="logo logo-on-dark" src="assets/brand/logo-white.png" alt=""><img class="logo logo-on-light" src="assets/brand/logo-dark.png" alt=""><span class="brand-name">Quillwick</span></a>
+  <nav class="tabs" id="siteNav" aria-label="Sections"><a href="index.html" aria-current="page">Library</a><a href="craft.html">Craft</a><a href="join.html">Join</a></nav>
+  <div class="hdr-actions"><button class="theme" id="themeBtn" type="button"></button></div>
+</header>
+<section id="hero" class="hero">
+  <img class="hero-art" src="assets/hero/mist-peaks.jpg" alt="" fetchpriority="high">
+  <div class="hero-mist" aria-hidden="true"></div>
+  <div class="hero-sparks" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <h1>Ascend Beyond <span>Mortals</span></h1>
+    <p>Seek the Dao across every chapter <i>·</i> Listen to illustrated xianxia audiobooks</p>
+    <div class="hero-cta">
+      <button type="button" class="rune" id="beginBtn">Begin Listening</button>
+      <a class="rune ghost" href="#shelf">Browse Library</a>
+    </div>
+  </div>
+  <p class="hero-pill">A non-profit hobby project <i>·</i> No ads, no sales</p>
+</section>
+<main>
+<section id="tab-library" class="tab" role="tabpanel" aria-labelledby="t-library">
+    <div id="shelf">
+      <p class="eyebrow">The Sacred Archives</p>
+      <h2 class="title">Featured Audiobooks</h2>
+      <div id="books" class="books"></div>
+
+      <div class="duo">
+        <div class="ranks">
+          <h2 class="title">Daily Dao Reads</h2>
+          <h3 class="sub">Chapters to begin with</h3>
+          <ol id="picks" class="picks"></ol>
+        </div>
+        <aside class="recruit">
+          <h3>Recruiting<br>Junior Brothers</h3>
+          <p>Artists, voices and storytellers welcome. Every path is taught.</p>
+          <a class="pill" href="join.html">Join the Cultivator Community</a>
+        </aside>
+      </div>
+    </div>
+
+    <div id="player" hidden>
+      <button class="back" id="backBtn">‹ Back to the library</button>
+
+      <div class="scroll">
+        <div class="stage" id="stage">
+          <img id="sceneImg" alt="">
+          <video id="sceneVid" playsinline muted loop hidden></video>
+          <div class="stage-bar">
+            <span class="stage-title" id="stageTitle"></span>
+            <div class="stage-ctl"><button data-act="prev" aria-label="Previous chapter"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 5h2.5v14H5.5zM19.5 5.5v13L9.5 12z"/></svg></button>
+            <button data-act="toggle" aria-label="Play or pause" class="main"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+            <button data-act="next" aria-label="Next chapter"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 5h2.5v14H16zM4.5 5.5v13L14.5 12z"/></svg></button></div>
+            <button data-act="fs" aria-label="Fullscreen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5v2H6v3zM15 4h5v5h-2V6h-3zM20 15v5h-5v-2h3v-3zM9 20H4v-5h2v3h3z"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="console">
+        <div class="now"><strong id="nowTitle"></strong><span id="nowBook"></span></div>
+        <div class="seek">
+          <span id="tCur">0:00</span>
+          <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
+          <span id="tDur">0:00</span>
+        </div>
+        <div class="ctrls">
+          <button data-act="prev" aria-label="Previous chapter"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 5h2.5v14H5.5zM19.5 5.5v13L9.5 12z"/></svg></button>
+          <button data-act="back10" aria-label="Back 10 seconds">−10</button>
+          <button data-act="toggle" class="main" aria-label="Play or pause"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+          <button data-act="fwd10" aria-label="Forward 10 seconds">+10</button>
+          <button data-act="next" aria-label="Next chapter"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 5h2.5v14H16zM4.5 5.5v13L14.5 12z"/></svg></button>
+        </div>
+        <div class="opts">
+          <label class="switch"><input type="checkbox" id="autoplay" checked><span>Auto-play next chapter</span></label>
+          <div class="music">
+            <button id="musicBtn" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 17.5V5.5l10-2v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.7"/><circle cx="16.5" cy="14.5" r="2.7"/></svg><span>Music on</span></button>
+            <select id="musicSel" aria-label="Background music"></select>
+            <input type="range" id="musicVol" min="0" max="100" value="35" aria-label="Music volume">
+          </div>
+        </div>
+      </div>
+
+      <div class="lower">
+        <ol id="chapters" class="chapters" aria-label="Chapters"></ol>
+      </div>
+    </div>
+  </section>
+<audio id="voice" preload="metadata"></audio>
+<audio id="bgm" loop preload="none"></audio>
+</main>
+<footer class="foot">A non-profit hobby project. No ads, no sales, no schedule.</footer>
+<nav class="tabbar" aria-label="Sections"><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5h3.5v15H4zM9.5 4.5H13v15H9.5zM15.2 5.6l3.3-.9 3.3 14.1-3.3.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Library</span></a><a href="craft.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l1-4.2L16.6 4.2a1.8 1.8 0 0 1 2.6 0l.6.6a1.8 1.8 0 0 1 0 2.6L8.2 19zM14.5 6.3l3.2 3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Craft</span></a><a href="join.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8.5" r="3.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 19.5c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2M17.5 8v6M14.5 11h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Join</span></a></nav>
+<script src="js/books.js"></script>
+<script src="js/player.js"></script>
+</body>
+</html>

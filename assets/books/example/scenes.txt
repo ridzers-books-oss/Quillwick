@@ -1,0 +1,14 @@
+# Chapter 1 plays the cartoon animation. Other chapters use parts of the 1903 Hepworth film
+# (public domain, Internet Archive; "| start-end" loops that part) or John Tenniel's illustrations.
+ch1: ../demo/scenes/alice.mp4
+ch2: https://archive.org/download/Alice_in_Wonderland_1903/Alice_in_Wonderland_1903_512kb.mp4 | 1:30-3:00
+ch3: https://cdn.jsdelivr.net/gh/standardebooks/lewis-carroll_alices-adventures-in-wonderland@master/src/epub/images/illustration-9.svg
+ch4: https://archive.org/download/Alice_in_Wonderland_1903/Alice_in_Wonderland_1903_512kb.mp4 | 3:00-3:50
+ch5: https://cdn.jsdelivr.net/gh/standardebooks/lewis-carroll_alices-adventures-in-wonderland@master/src/epub/images/illustration-15.svg
+ch6: https://archive.org/download/Alice_in_Wonderland_1903/Alice_in_Wonderland_1903_512kb.mp4 | 3:50-5:30
+ch7: https://archive.org/download/Alice_in_Wonderland_1903/Alice_in_Wonderland_1903_512kb.mp4 | 5:30-6:20
+ch8: https://archive.org/download/Alice_in_Wonderland_1903/Alice_in_Wonderland_1903_512kb.mp4 | 6:20-7:10
+ch9: https://cdn.jsdelivr.net/gh/standardebooks/lewis-carroll_alices-adventures-in-wonderland@master/src/epub/images/illustration-32.svg
+ch10: https://cdn.jsdelivr.net/gh/standardebooks/lewis-carroll_alices-adventures-in-wonderland@master/src/epub/images/illustration-35.svg
+ch11: https://archive.org/download/Alice_in_Wonderland_1903/Alice_in_Wonderland_1903_512kb.mp4 | 7:10-7:45
+ch12: https://archive.org/download/Alice_in_Wonderland_1903/Alice_in_Wonderland_1903_512kb.mp4 | 7:45-8:15

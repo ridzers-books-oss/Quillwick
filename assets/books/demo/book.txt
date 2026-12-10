@@ -1,0 +1,7 @@
+# Book details. "chN: title" names a chapter.
+title: Demo
+author: Quillwick
+cover: cover.jpg
+artwork: artwork.jpg
+voices-note: Demo voices only. These are placeholder sounds, not real text-to-speech.
+ch1: Chapter One
