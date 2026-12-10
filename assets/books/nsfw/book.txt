@@ -1,10 +1,10 @@
-title: Alice in Wonderl
-author: Lewis Car
-cover: cover.jpg
+title: nsfw
+author: nsfw
+cover: https://wimg.rule34.xxx//samples/7497/sample_386383706652fab703a449cf535052b8.jpg
 scene-background: #f4ecd8
 scene-fit: contain
 voices-note: Audio is the public-domain LibriVox recording read by Peter Yearsley.
-ch1: Down the Rabbit-Hole
+ch1: hh
 ch2: The Pool of Tears
 ch3: A Caucus-Race and a Long Tale
 ch4: The Rabbit Sends in a Little Bill
