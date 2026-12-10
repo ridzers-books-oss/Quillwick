@@ -3,5 +3,5 @@ title: Demo
 author: Quillwick
 cover: cover.jpg
 artwork: artwork.jpg
-voices-note: Demo voices only. These are placeholder sounds, not real text-to-speech.
+voices-note: These are the voices of the characters in the story.
 ch1: Chapter One
