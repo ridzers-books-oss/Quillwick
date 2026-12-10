@@ -179,6 +179,16 @@ input[type=range]{accent-color:var(--gold);height:1.6rem}
 @media (max-width:700px){
   .decree{--s:.4}
   .decree-seal{width:2rem;height:2rem;font-size:1.1rem}
+  /* join page: smaller text, pills and Discord button so the scroll is not stretched */
+  .decree h1{font-size:1.45rem;margin-bottom:.6rem;padding-right:1.4rem}
+  .decree-lead{font-size:.98rem}
+  .decree p{font-size:.92rem;line-height:1.45;margin:.55rem auto}
+  .roles{gap:.35rem;margin:.9rem 0}
+  .roles li{font-size:.76rem;padding:.2rem .55rem;border-width:1px}
+  .discord{display:block;width:max-content;max-width:100%;margin:.6rem auto;padding:.55rem 1rem;font-size:1rem;line-height:1.2;text-align:center;box-shadow:0 0 0 1.5px var(--gold),0 4px 12px rgba(0,0,0,.4)}
+  .hobby{font-size:.85rem;padding-top:.7rem;margin-top:.9rem!important}
+  .terms{margin-top:1.5rem}
+  .terms li{font-size:.92rem;padding:.65rem .8rem}
   main{padding-bottom:3rem}
   .brand-name{font-size:1.1rem}
   .lower{grid-template-columns:1fr}
@@ -423,3 +433,10 @@ body.sheet-open{overflow:hidden}
 #draws,#voices{overflow-y:auto;padding-right:.5rem;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
 #draws{max-height:min(34rem,70vh);grid-auto-rows:max-content}
 #voices{max-height:min(26rem,60vh);grid-auto-rows:max-content}
+
+/* ===== download chapter button (desktop only) ===== */
+.dl{display:inline-flex;align-items:center;gap:.4rem;margin-left:auto;background:var(--btn);border:1px solid var(--accent);color:var(--accent);border-radius:4px;padding:.4rem .8rem;text-decoration:none;font:inherit;cursor:pointer}
+.dl:hover{background:var(--gold);color:var(--ink)}
+.dl[hidden]{display:none}
+.dl .ic{width:1rem;height:1rem}
+@media (max-width:700px){.dl,.dl[hidden]{display:none!important}}
