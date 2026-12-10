@@ -1,5 +1,11 @@
 /* ===== SITE SETTINGS ===== */
-window.SITE = { discord: "https://discord.gg/YOUR-INVITE-CODE", booksDir: "assets/books/" };
+window.SITE = {
+  discord: "https://discord.gg/EMRrPvdFbs",
+  booksDir: "assets/books/",
+  // Shared music: this track is the default background music for EVERY book. Listeners can also upload their own.
+  // Change the link, or add more { name, src } entries.
+  music: [{ name: "Mist Pavilion (default)", src: "assets/books/demo/music/mist-pavilion.wav" }]
+};
 
 /* ===== LIBRARY LOADER =====
    Every book is a folder in assets/books/ (e.g. assets/books/demo/). The site reads these
