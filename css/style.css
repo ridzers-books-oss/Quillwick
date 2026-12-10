@@ -443,3 +443,9 @@ body.sheet-open{overflow:hidden}
 /* shown in normal browsers (desktop + Android); hidden inside the installed app / PWABuilder APK */
 @media (display-mode:standalone),(display-mode:fullscreen),(display-mode:minimal-ui){.appdl-wrap{display:none!important}}
 html.in-app .appdl-wrap{display:none!important}
+
+/* app button on phones: same size and spacing as the Discord button */
+@media (max-width:700px){
+  .appdl{display:flex;width:max-content;max-width:100%;margin:.6rem auto;padding:.55rem 1rem;border:0;gap:.4rem;font-size:1rem;line-height:1.2;text-align:center;box-shadow:0 0 0 1.5px #8a2a20,0 4px 12px rgba(0,0,0,.25)}
+  .appdl .ic{width:1rem;height:1rem}
+}
