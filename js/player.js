@@ -3,7 +3,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const BOOKS = await window.loadLibrary();
-  const voice = $("#voice"), bgm = $("#bgm");
+  const voice = $("#voice"), bgm = $("#bgm"), vid = $("#sceneVid");
   const st = { book: null, idx: 0, musicOn: true };
 
   const fmt = s => (isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "0:00");
@@ -72,9 +72,10 @@
     const b = st.book, c = b.chapters[i];
     st.idx = i;
     if (c.audio) voice.src = c.audio; else voice.removeAttribute("src");
-    const vid = $("#sceneVid"), img = $("#sceneImg");
-    if (c.video) { vid.src = c.video; vid.hidden = false; img.hidden = true; }
-    else { vid.removeAttribute("src"); vid.hidden = true; img.hidden = !c.scene; img.src = c.scene || st.book.artwork; img.alt = c.title; }
+    const img = $("#sceneImg");
+    vid.pause();
+    if (c.video) { vid.setAttribute("preload", "auto"); vid.src = c.video; vid.hidden = false; img.hidden = true; }
+    else { vid.removeAttribute("src"); vid.load(); vid.hidden = true; img.hidden = !c.scene; img.src = c.scene || st.book.artwork; img.alt = c.title; }
     $("#stageTitle").textContent = `${i + 1}. ${c.title}`;
     $("#nowTitle").textContent = c.title;
     buildCues();
@@ -83,6 +84,34 @@
     updateMeta();
     if (play) voice.play().catch(() => syncUi());
   }
+
+  /* ---------- Scene video follows the audio (the audio is the clock) ---------- */
+  const vidOn = () => !vid.hidden && !!vid.getAttribute("src");
+  // a clip shorter than the chapter loops, so its position is the audio time modulo its length
+  const vidTarget = () => { const d = vid.duration; return isFinite(d) && d > 0 ? voice.currentTime % d : voice.currentTime; };
+  function vidSeek(force) {
+    if (!vidOn() || vid.readyState < 1) return;
+    const t = vidTarget(), d = vid.duration;
+    let gap = Math.abs(vid.currentTime - t);
+    if (isFinite(d) && d > 0) gap = Math.min(gap, d - gap);
+    if (force || gap > 0.4) { try { vid.currentTime = t; } catch (_) {} }
+  }
+  function vidSync() {
+    if (!vidOn()) return;
+    vid.muted = true;
+    vid.playbackRate = voice.playbackRate || 1;
+    vidSeek(false);
+    const go = !voice.paused && !voice.ended && !voice.seeking && voice.readyState >= 3;
+    go ? vid.play().catch(() => {}) : vid.pause();
+  }
+  vid.addEventListener("loadedmetadata", () => { vidSeek(true); vidSync(); });
+  vid.addEventListener("error", () => {
+    if (!vid.getAttribute("src")) return;       // link is dead or not a video: show the artwork instead
+    const img = $("#sceneImg");
+    vid.hidden = true; img.hidden = false; img.src = st.book.artwork;
+  });
+  ["seeking", "seeked", "waiting", "playing", "ratechange"].forEach(ev =>
+    voice.addEventListener(ev, () => { if (ev === "seeking") vidSeek(true); vidSync(); }));
 
   function togglePlay() { voice.paused ? voice.play().catch(() => {}) : voice.pause(); }
   function prev() { if (voice.currentTime > 3 || st.idx === 0) voice.currentTime = 0; else loadChapter(st.idx - 1, true); }
@@ -93,8 +122,7 @@
     const playing = !voice.paused && !voice.ended;
     $$("[data-act=toggle]").forEach(b => (b.textContent = playing ? "❚❚" : "▶"));
     $("#stage").classList.toggle("playing", playing);
-    const v = $("#sceneVid");
-    if (!v.hidden) playing ? v.play().catch(() => {}) : v.pause();
+    vidSync();
     if ("mediaSession" in navigator) navigator.mediaSession.playbackState = playing ? "playing" : "paused";
   }
 
@@ -161,6 +189,7 @@
     if (voice.duration) $("#seek").value = (voice.currentTime / voice.duration) * 1000;
     $("#tCur").textContent = fmt(voice.currentTime);
     updateCaption();
+    vidSeek(false);
     if (Date.now() - lastPos > 1000) { lastPos = Date.now(); updatePos(); }
   });
   $("#seek").addEventListener("input", e => { if (voice.duration) voice.currentTime = (e.target.value / 1000) * voice.duration; });
