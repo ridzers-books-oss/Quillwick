@@ -61,7 +61,7 @@
   }
 
   function closeBook() {
-    voice.pause(); bgm.pause();
+    voice.pause(); bgm.pause(); st.asr = null;
     $("#player").hidden = true;
     $("#shelf").hidden = false;
     $("#hero").hidden = false;
@@ -143,7 +143,7 @@
   });
 
   /* ---------- Closed captions ---------- */
-  let cues = [], ccOn = true, ccIdx = -1;
+  let cues = [], ccOn = true, ccIdx = -1, ccNote = "";
   try { ccOn = localStorage.getItem("quillwick-cc") !== "off"; } catch (_) {}
   function setCC(on) {
     ccOn = on; ccIdx = -1;
@@ -154,13 +154,27 @@
   function buildCues() {
     const c = st.book.chapters[st.idx];
     ccIdx = -1; $("#caption").textContent = "";
+    ccNote = ""; st.asr = {};
     if (c.captions && c.captions.length) cues = c.captions.map(x => ({ t: x.t, text: x.text }));
+    else if (!(c.text || []).length) { cues = []; autoCaptions(c, st.asr); }  // no caption text: listen to the audio
     else {
       const parts = [];
       (c.text || []).forEach(para => (para.match(/[^.!?]+[.!?]+["”]?\s*|[^.!?]+$/g) || [para]).forEach(s => s.trim() && parts.push(s.trim())));
       cues = parts.map(text => ({ t: null, text, w: text.length + 12 }));
     }
     timeCues();
+  }
+  // no text.txt for this chapter: write the captions by listening to the audio
+  function autoCaptions(c, token) {
+    if (!c.audio || !window.AutoCaptions) return;
+    const live = () => st.asr === token;
+    const note = s => { if (!live()) return; ccNote = s; ccIdx = -2; updateCaption(); };
+    window.AutoCaptions.transcribe(c.audio, {
+      getPos: () => voice.currentTime,
+      cancelled: () => !live(),
+      onStatus: note,
+      onCues: list => { if (live()) { cues = list; ccIdx = -2; updateCaption(); } }
+    }).catch(err => { console.warn("Auto captions failed:", err); note(""); });
   }
   // without hand-made timings, spread the sentences over the audio by length
   function timeCues() {
@@ -172,11 +186,14 @@
   }
   function updateCaption() {
     const box = $("#caption");
-    if (!ccOn || !cues.length || cues[0].t === null) { box.textContent = ""; ccIdx = -1; return; }
+    if (!ccOn) { box.textContent = ""; ccIdx = -1; return; }
+    if (!cues.length || cues[0].t === null) { box.textContent = ccNote; return; }
     let i = -1;
     for (let k = 0; k < cues.length; k++) { if (cues[k].t <= voice.currentTime) i = k; else break; }
+    // a spoken line goes away shortly after it ends instead of hanging through silence
+    if (i >= 0 && cues[i].e != null && voice.currentTime > cues[i].e + 1.2) i = -1;
     if (i === ccIdx) return;
-    ccIdx = i; box.textContent = i >= 0 ? cues[i].text : "";
+    ccIdx = i; box.textContent = i >= 0 ? cues[i].text : ccNote;
   }
   setCC(ccOn);
 
