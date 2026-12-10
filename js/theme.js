@@ -56,10 +56,16 @@
   document.addEventListener("DOMContentLoaded", () => {
     const btn = document.getElementById("themeBtn");
     btn.innerHTML = ICON;
-    btn.setAttribute("aria-haspopup", "dialog");
-    btn.setAttribute("aria-expanded", "false");
-    btn.setAttribute("aria-label", "Theme: day or night and accent colour");
-    btn.title = "Theme and colour";
+    btn.setAttribute("aria-label", "Switch day or night. Click an orb to change the accent colour.");
+    btn.title = "Yin-yang: day / night. Orbs: accent colour (on phones hold and drag to an orb)";
+
+    // small button beside the orb that opens the Appearance menu
+    const mbtn = document.createElement("button");
+    mbtn.type = "button"; mbtn.className = "theme-menu"; mbtn.id = "themeMenuBtn";
+    mbtn.setAttribute("aria-haspopup", "dialog"); mbtn.setAttribute("aria-expanded", "false");
+    mbtn.setAttribute("aria-label", "Appearance menu"); mbtn.title = "Appearance menu";
+    mbtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>';
+    btn.after(mbtn);
 
     // theme panel (bottom sheet on phones, popover on desktop)
     const back = document.createElement("div"); back.className = "tback";
@@ -80,10 +86,79 @@
     const set = open => {
       if (!open && pending) { const t = pending; pending = null; if (t !== mode()) { put(KEY, t); applyMode(t); } }
       panel.classList.toggle("open", open); back.classList.toggle("open", open);
-      btn.setAttribute("aria-expanded", open);
+      mbtn.setAttribute("aria-expanded", open);
       document.body.classList.toggle("sheet-open", open);
     };
-    btn.addEventListener("click", e => { e.stopPropagation(); set(!panel.classList.contains("open")); });
+    mbtn.addEventListener("click", e => { e.stopPropagation(); set(!panel.classList.contains("open")); });
+
+    // ---- the orb itself: yin-yang = day/night, outer orbs = accent colour ----
+    const toggleMode = () => { const t = mode() === "dark" ? "light" : "dark"; pending = null; put(KEY, t); applyMode(t); };
+    const chooseAccent = p => { put(AKEY, p.id); applyAccent(p); };
+    const tip = document.createElement("div"); tip.className = "ttip"; document.body.append(tip);
+    const showTip = text => {
+      if (!text) { tip.classList.remove("show"); return; }
+      const r = btn.getBoundingClientRect();
+      tip.textContent = text; tip.style.left = (r.left + r.width / 2) + "px"; tip.style.top = (r.bottom + 6) + "px";
+      tip.classList.add("show");
+    };
+    const dotEls = () => btn.querySelectorAll(".dot");
+    const mark = p => dotEls().forEach(d => d.classList.toggle("pick", !!p && d.dataset.id === p.id));
+    // what is under the pointer? (the ring is 44 units wide, orbs sit on a circle of radius 18.5)
+    function hit(e, reach, allowCore) {
+      const r = btn.getBoundingClientRect(), u = r.width / 44;
+      const x = (e.clientX - r.left) / u - 22, y = (e.clientY - r.top) / u - 22;
+      if (allowCore && Math.hypot(x, y) <= 12.5) return { core: true };
+      let best = null, bd = 1e9;
+      PRESETS.forEach((p, i) => {
+        const a = i * Math.PI / 4 - Math.PI / 2, dd = Math.hypot(x - 18.5 * Math.cos(a), y - 18.5 * Math.sin(a));
+        if (dd < bd) { bd = dd; best = p; }
+      });
+      return bd <= reach ? { dot: best } : {};
+    }
+    const coreTip = () => "Switch to " + (mode() === "dark" ? "Day" : "Night");
+    let down = null;
+    const startDrag = () => { if (!down) return; down.drag = true; btn.classList.add("picking"); if (navigator.vibrate) try { navigator.vibrate(12); } catch (_) {} };
+    const endPress = () => { if (down) clearTimeout(down.timer); down = null; btn.classList.remove("picking"); mark(null); showTip(""); };
+    btn.addEventListener("pointerdown", e => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      down = { x: e.clientX, y: e.clientY, touch: e.pointerType !== "mouse", drag: false, timer: null };
+      if (down.touch) {
+        try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+        down.timer = setTimeout(startDrag, 280); // hold = open the orbs, then slide to one
+      }
+    });
+    btn.addEventListener("pointermove", e => {
+      if (down && down.touch) {
+        if (!down.drag && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8) { clearTimeout(down.timer); startDrag(); }
+        if (down.drag) { const h = hit(e, 13, false); mark(h.dot); showTip(h.dot ? h.dot.name : ""); }
+      } else if (e.pointerType === "mouse") {
+        const h = hit(e, 8, true);
+        mark(h.dot); btn.style.cursor = h.dot || h.core ? "pointer" : "default";
+        showTip(h.dot ? h.dot.name : h.core ? coreTip() : "");
+      }
+    });
+    btn.addEventListener("pointerup", e => {
+      if (!down) return;
+      const d = down; endPress();
+      if (d.touch) {
+        if (d.drag) { const h = hit(e, 13, false); if (h.dot) chooseAccent(h.dot); }
+        else toggleMode(); // a quick tap anywhere on the orb = day / night
+      } else {
+        const h = hit(e, 8, true);
+        if (h.core) toggleMode(); else if (h.dot) chooseAccent(h.dot);
+      }
+    });
+    btn.addEventListener("pointercancel", endPress);
+    btn.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { mark(null); showTip(""); btn.style.cursor = ""; } });
+    btn.addEventListener("contextmenu", e => e.preventDefault());
+    // keyboard: Enter / Space = day/night, left / right arrows = next / previous accent
+    btn.addEventListener("click", e => { if (e.detail === 0) toggleMode(); e.stopPropagation(); });
+    btn.addEventListener("keydown", e => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      const i = PRESETS.indexOf(preset()), n = PRESETS.length;
+      chooseAccent(PRESETS[(i + (e.key === "ArrowRight" ? 1 : n - 1)) % n]);
+    });
     back.addEventListener("click", () => set(false));
     panel.querySelector(".tclose").addEventListener("click", () => set(false));
     panel.addEventListener("click", e => {
@@ -94,7 +169,7 @@
       }
       if (sw) { put(AKEY, sw.dataset.id); applyAccent(PRESETS.find(p => p.id === sw.dataset.id)); }
     });
-    document.addEventListener("click", e => { if (!panel.contains(e.target) && !btn.contains(e.target)) set(false); });
+    document.addEventListener("click", e => { if (!panel.contains(e.target) && !mbtn.contains(e.target)) set(false); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") set(false); });
     applyMode(mode()); applyAccent(preset()); turnCore(false);
 
