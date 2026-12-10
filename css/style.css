@@ -1,29 +1,30 @@
 :root{
-  --ink:hsl(var(--h) 50% 5%); --ink2:hsl(var(--h) 44% 8%); --jade:hsl(var(--h) 47% 46%); --on-jade:hsl(calc(var(--h) - 6) 68% 5%);
+  --ink:hsl(var(--h) 38% 11%); --ink2:hsl(var(--h) 36% 15%); --jade:hsl(var(--h) 47% 46%); --on-jade:hsl(calc(var(--h) - 6) 68% 5%);
   --gold:hsl(var(--ah) 61% 59%); --accent:hsl(var(--ah) 66% 68%); --cinnabar:#b8382c;
   --text:#eae4d0; --text-dim:hsl(calc(var(--h) - 25) 10% 69%);
-  --line:hsl(var(--h) 41% 21%); --line2:hsl(var(--h) 40% 30%); --btn:hsl(var(--h) 45% 13%); --on:hsl(var(--h) 43% 16%);
-  --hdr:hsl(var(--h) 52% 4% / .88); --glow1:hsl(var(--h) 49% 12%); --glow2:hsl(calc(var(--h) + 22) 55% 9%);
+  --line:hsl(var(--h) 34% 25%); --line2:hsl(var(--h) 34% 34%); --btn:hsl(var(--h) 36% 19%); --on:hsl(var(--h) 38% 22%);
+  --hdr:hsl(var(--h) 38% 9% / .9); --glow1:hsl(var(--h) 40% 17%); --glow2:hsl(calc(var(--h) + 22) 42% 14%);
   --goldtext:linear-gradient(180deg,hsl(calc(var(--ah) + 6) 100% 88%) 0%,hsl(var(--ah) 69% 72%) 45%,hsl(var(--ah) 50% 48%) 100%);
-  --panel:linear-gradient(180deg,hsl(var(--h) 47% 11%),hsl(var(--h) 49% 8%));
+  --panel:linear-gradient(180deg,hsl(var(--h) 38% 17%),hsl(var(--h) 38% 13%));
   --hero-vig:radial-gradient(ellipse 60% 38% at 50% 40%,hsl(var(--h) 65% 3% / .55),transparent 70%),radial-gradient(ellipse at 50% 40%,transparent 35%,hsl(var(--h) 60% 3% / .6) 100%),linear-gradient(180deg,hsl(var(--h) 52% 4% / .55) 0,transparent 22%);
   --hero-glow:radial-gradient(ellipse 75% 45% at 50% 105%,hsl(var(--h) 47% 46% / .32),transparent 70%),radial-gradient(ellipse 45% 35% at 50% 0%,hsl(var(--ah) 61% 59% / .14),transparent 70%);
   --hero-title:linear-gradient(180deg,hsl(calc(var(--ah) + 6) 100% 88%) 0%,hsl(var(--ah) 69% 72%) 45%,hsl(var(--ah) 50% 48%) 100%);
   --hero-title-fx:drop-shadow(0 3px 14px rgba(0,0,0,.65));
   --hero-sub:hsl(calc(var(--h) - 30) 17% 91%); --hero-sub-fx:0 2px 10px rgba(0,0,0,.9);
   --pill-bg:hsl(var(--h) 63% 5% / .7); --pill-text:hsl(calc(var(--h) - 23) 17% 87%);
-  --hero-bg:hsl(var(--h) 50% 5%); --h:165; --ah:42;
+  --hero-bg:hsl(var(--h) 38% 11%); --h:165; --ah:42;
   --head:"Cinzel","Ma Shan Zheng","Noto Serif SC","STKaiti","KaiTi",serif;
   --ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --body:"Spectral","Noto Serif","Noto Serif SC",Georgia,serif;
   color-scheme:dark;
 }
 :root[data-theme=light]{
-  --ink:hsl(calc(var(--h) - 21) 17% 94%); --ink2:#ffffff; --jade:hsl(var(--h) 59% 30%); --on-jade:#ffffff;
+  --ink:hsl(var(--h) 38% 90%); --ink2:hsl(var(--h) 40% 95%); --jade:hsl(var(--h) 59% 30%); --on-jade:#ffffff;
   --accent:hsl(var(--ah) 77% 27%); --goldtext:linear-gradient(180deg,hsl(var(--ah) 73% 35%),hsl(var(--ah) 80% 23%));
-  --panel:linear-gradient(180deg,#ffffff,hsl(calc(var(--h) - 18) 22% 92%)); --text:hsl(var(--h) 27% 11%); --text-dim:hsl(calc(var(--h) - 8) 12% 34%);
-  --line:hsl(calc(var(--h) - 11) 15% 80%); --line2:hsl(calc(var(--h) - 10) 12% 72%); --btn:hsl(calc(var(--h) - 12) 18% 90%); --on:hsl(calc(var(--h) - 13) 27% 89%);
-  --hdr:hsl(calc(var(--h) - 21) 17% 94% / .92); --glow1:hsl(calc(var(--h) - 7) 28% 86%); --glow2:#e3e9ee;
+  --panel:linear-gradient(180deg,hsl(var(--h) 40% 95%),hsl(var(--h) 36% 88%)); --text:hsl(var(--h) 30% 11%); --text-dim:hsl(var(--h) 16% 32%);
+  --line:hsl(var(--h) 26% 76%); --line2:hsl(var(--h) 24% 66%); --btn:hsl(var(--h) 32% 85%); --on:hsl(var(--h) 36% 82%);
+  --hdr:hsl(var(--h) 38% 90% / .92); --glow1:hsl(var(--h) 40% 83%); --glow2:hsl(calc(var(--h) + 15) 36% 86%);
+  --hero-bg:hsl(var(--h) 50% 5%);
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -278,7 +279,7 @@ input[type=range]{accent-color:var(--gold);height:1.6rem}
 .pill:hover{background:hsl(var(--h) 47% 39%);box-shadow:0 0 18px hsl(var(--h) 47% 46% / .5)}
 :root[data-theme=light] .picks small,:root[data-theme=light] .sub{color:var(--text)}
 :root[data-theme=light] #shelf .ranks h2.title{color:hsl(var(--h) 59% 30%)}
-:root[data-theme=light] .book{box-shadow:0 10px 24px hsl(var(--h) 33% 12% / .18),inset 0 0 0 4px #fff,inset 0 0 0 5px var(--line)}
+:root[data-theme=light] .book{box-shadow:0 10px 24px hsl(var(--h) 33% 12% / .18),inset 0 0 0 4px var(--ink2),inset 0 0 0 5px var(--line)}
 @media (max-width:700px){
   .duo{grid-template-columns:1fr;margin-top:3rem}
   .hero{min-height:560px}
@@ -361,7 +362,7 @@ input[type=range]{accent-color:var(--gold);height:1.6rem}
 .swatch[aria-pressed=true] i{box-shadow:0 0 0 3px var(--ink2),0 0 0 5px var(--c),0 6px 18px var(--c)}
 .swatch[aria-pressed=true] i::after{content:"";position:absolute;left:50%;top:48%;width:.34rem;height:.7rem;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translate(-50%,-50%) rotate(45deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
 body.sheet-open{overflow:hidden}
-:root[data-theme=light] .tpanel{box-shadow:0 24px 60px rgba(20,40,34,.3),0 0 0 4px #fff,0 0 0 5px var(--line)}
+:root[data-theme=light] .tpanel{box-shadow:0 24px 60px rgba(20,40,34,.3),0 0 0 4px var(--ink2),0 0 0 5px var(--line)}
 :root[data-theme=light] .tback{background:rgba(20,35,30,.4)}
 
 /* hero looks the same day and night; only its last sliver feathers into the light page */
@@ -431,9 +432,12 @@ body.sheet-open{overflow:hidden}
 }
 
 /* ===== craft: drawings and voices scroll up and down inside their own box ===== */
-#draws,#voices{overflow-y:auto;padding-right:.5rem;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
-#draws{max-height:min(34rem,70vh);grid-auto-rows:max-content}
+#voices{overflow-y:auto;padding-right:.5rem;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
 #voices{max-height:min(26rem,60vh);grid-auto-rows:max-content}
+/* drawings scroll left and right */
+#draws{display:flex;gap:1.2rem;overflow-x:auto;overflow-y:hidden;padding:.2rem .2rem .9rem;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+#draws .draw{flex:0 0 clamp(200px,26vw,250px);scroll-snap-align:start}
+@media (max-width:700px){#draws{gap:.8rem}#draws .draw{flex-basis:62vw}}
 
 /* ===== download the app (join page, hidden inside the installed app) ===== */
 .appdl{display:inline-flex;align-items:center;gap:.5rem;margin:.2rem 0 .8rem;padding:.6rem 1.4rem;color:#8a2a20;border:2px solid #8a2a20;background:#fff4;border-radius:3px;text-decoration:none;font-family:var(--head);font-size:1.15rem;transition:background .2s,color .2s}
