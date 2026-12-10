@@ -1,0 +1,18 @@
+title: Alice in Wonderland
+author: Lewis Carroll
+cover: cover.jpg
+scene-background: #f4ecd8
+scene-fit: contain
+voices-note: Audio is the public-domain LibriVox recording read by Peter Yearsley.
+ch1: Down the Rabbit-Hole
+ch2: The Pool of Tears
+ch3: A Caucus-Race and a Long Tale
+ch4: The Rabbit Sends in a Little Bill
+ch5: Advice from a Caterpillar
+ch6: Pig and Pepper
+ch7: A Mad Tea-Party
+ch8: The Queen’s Croquet-Ground
+ch9: The Mock Turtle’s Story
+ch10: The Lobster Quadrille
+ch11: Who Stole the Tarts?
+ch12: Alice’s Evidence
