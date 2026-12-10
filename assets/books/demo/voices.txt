@@ -1,5 +1,0 @@
-# name: audio | role | sample line | face (face defaults to the AI drawing with the same name)
-narrator: voices/narrator.wav | Reads the story and every line of narration. | | process/elder-mo-ai.svg
-lin-feng: voices/linfeng.wav | The mortal who climbs the mountain | I did not come to beg, Senior Brother. I came to cultivate.
-elder-mo: voices/elder-mo.wav | Sect elder of Azure Cloud | Whoever bullies him answers to me.
-xue-yao: voices/xue-yao.wav | The Blood Moon Demoness | Let us see if you are worth the thunder.

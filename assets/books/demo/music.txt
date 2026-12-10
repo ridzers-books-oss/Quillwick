@@ -1,2 +1,0 @@
-Mist Pavilion: music/mist-pavilion.wav
-Sword Peak: music/sword-peak.wav

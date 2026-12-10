@@ -1,3 +1,0 @@
-title: Demo
-cover: cover.jpg
-ch1: Life Is Too Short

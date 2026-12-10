@@ -1,5 +1,0 @@
-# One folder name per line, in shelf order. On servers that list folders, new folders are also found automatically.
-demo
-nsfw
-example
-

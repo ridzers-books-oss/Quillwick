@@ -1,7 +1,0 @@
-# Chapter 1 shows these four pictures one after another while the audio plays.
-# With no time after the link, the audio is split into four equal parts.
-# To match the story exactly, add the time each picture appears, e.g.  | 0:45
-ch1: scenes/a_1.jpg
-ch1: scenes/a_2.jpg
-ch1: scenes/a_3.jpg
-ch1: scenes/a_4.jpg
