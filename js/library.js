@@ -2,7 +2,7 @@
 window.QUILLWICK_LIBRARY = {
   "books.txt": "# One folder name per line, in shelf order. On servers that list folders, new folders are also found automatically.\ndemo\nexample\n",
   "demo/audio.txt": "ch1: audio/ch1.wav\n",
-  "demo/book.txt": "# Book details. \"chN: title\" names a chapter.\ntitle: Demo\nauthor: Quillwick\ncover: cover.jpg\nartwork: artwork.jpg\nvoices-note: Demo voices only. These are placeholder sounds, not real text-to-speech.\nch1: Chapter One\n",
+  "demo/book.txt": "# Book details. \"chN: title\" names a chapter.\ntitle: Demo\nauthor: Quillwick\ncover: cover.jpg\nartwork: artwork.jpg\nvoices-note: These are the voices of the characters in the story.\nch1: Chapter One\n",
   "demo/drawings.txt": "# \"Tap a drawing to compare\": drawing | AI version. All pictures are 1:1 squares.\nchen-lang: art/chen-lang.jpg | art/chen-lang-ai.jpg\nchen-lang-full: art/chen-lang-full.jpg | art/chen-lang-full-ai.jpg\nba-tu: art/ba-tu.jpg | art/ba-tu-ai.jpg\nba-tu-full: art/ba-tu-full.jpg | art/ba-tu-full-ai.jpg\nmeng-yao: art/meng-yao.jpg | art/meng-yao-ai.jpg\nmeng-yao-full: art/meng-yao-full.jpg | art/meng-yao-full-ai.jpg\nlian’er: art/lian-er.jpg | art/lian-er-ai.jpg\nxiao-xun: art/xiao-xun.jpg | art/xiao-xun-ai.jpg\nwei-jiu: art/wei-jiu.jpg | art/wei-jiu-ai.jpg\nwei-jiu-full: art/wei-jiu-full.jpg | art/wei-jiu-full-ai.jpg\n",
   "demo/music.txt": "Mist Pavilion: music/mist-pavilion.wav\nSword Peak: music/sword-peak.wav\n",
   "demo/process.txt": "# Steps shown on \"How it's made\". Leave a step out and it is skipped.\nhand_drawing: art/chen-lang.jpg\nai: art/chen-lang-ai.jpg\ngif: process/sandbase-photo-to-gif.gif\nvideo: process/sandbase-photo-to-gif.gif\n",
