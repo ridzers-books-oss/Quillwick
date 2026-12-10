@@ -360,7 +360,12 @@ body.sheet-open{overflow:hidden}
 .wheel.open .wopt.sel{transform:translate(calc(var(--x) * var(--R)),calc(var(--y) * var(--R))) scale(1.28);background:var(--c);color:#10150f;border-color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 45%,transparent),0 0 34px var(--c)}
 .wname{position:absolute;left:0;top:calc(var(--R) + var(--o) * .64 + .7rem);transform:translateX(-50%);white-space:nowrap;padding:.3rem .9rem;border-radius:99px;
   background:hsl(var(--h) 38% 11% / .92);border:1.5px solid var(--sc);font:600 .9rem var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--sc)}
-/* two-tone icons (wheel + Appearance cards) */
+/* gem icons (wheel + Appearance cards) */
+.wopt svg.gem{width:78%;height:78%}
+.look .ico svg.gem{width:2.7rem;height:2.7rem}
+svg.gem{filter:drop-shadow(0 2px 3px rgba(0,0,0,.4));transition:transform .2s}
+.look:hover svg.gem,.look[aria-pressed=true] svg.gem,.wopt.sel svg.gem{transform:scale(1.08) rotate(-4deg)}
+/* (old two-tone line icons) */
 .wopt svg .f,.look .ico svg .f{fill:currentColor;fill-opacity:.28}
 .wopt svg .s,.look .ico svg .s{fill:currentColor;stroke:none}
 
