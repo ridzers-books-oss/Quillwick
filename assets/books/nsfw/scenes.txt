@@ -1,6 +1,6 @@
 Ebooks source
-ch1: https://archive.org/details/bubble-girl-wnbr/download/bubble-girl-wnbr/Bubble%20girl%20wnbr.mp4
-ch2: https://cdn.jsdelivr.net/gh/standardebooks/lewis-carroll_alices-adventures-in-wonderland@master/src/epub/images/illustration-5.svg
+ch1: https://dn601201.us.archive.org/0/items/bubble-girl-wnbr/Bubble%20girl%20wnbr.mp4
+ch2: https://dn601201.us.archive.org/0/items/bubble-girl-wnbr/Bubble%20girl%20wnbr.mp4
 ch3: https://cdn.jsdelivr.net/gh/standardebooks/lewis-carroll_alices-adventures-in-wonderland@master/src/epub/images/illustration-9.svg
 ch4: https://cdn.jsdelivr.net/gh/standardebooks/lewis-carroll_alices-adventures-in-wonderland@master/src/epub/images/illustration-11.svg
 ch5: https://cdn.jsdelivr.net/gh/standardebooks/lewis-carroll_alices-adventures-in-wonderland@master/src/epub/images/illustration-15.svg
