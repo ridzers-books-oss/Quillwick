@@ -10,14 +10,15 @@
   BOOKS.forEach((b, i) => csel.append(el("option", { value: i }, b.title)));
   csel.addEventListener("change", () => { clip.pause(); renderCraft(BOOKS[csel.value]); });
 
-  function renderCraft(b) {
-    const p = b.process || {}, w = p.workflow || {};
-    // only the steps this book has files for (process.txt), in pipeline order
+  /* "From pencil to picture" is the same for every book: it always shows the demo book's process */
+  const demo = BOOKS.find(b => b.id === "demo") || BOOKS.find(b => Object.keys((b.process || {}).workflow || {}).length);
+  function renderFlow() {
+    const w = ((demo || {}).process || {}).workflow || {};
     const steps = [
       ["Hand drawing", w.drawing], ["AI matches the art style", w.ai],
       ["Animated GIF", w.gif], ["Combined into video", w.video]
     ].filter(s => s[1]);
-    const bg = (b.sceneStyle || {}).background, fit = (b.sceneStyle || {}).fit;
+    const bg = ((demo || {}).sceneStyle || {}).background, fit = ((demo || {}).sceneStyle || {}).fit;
     const style = `${bg ? `background:${bg};` : ""}${fit ? `object-fit:${fit};` : ""}`;
     const flow = $("#flow"); flow.innerHTML = "";
     steps.forEach((s, i) => {
@@ -27,6 +28,10 @@
       flow.append(el("li", { class: i === steps.length - 1 && s[0].startsWith("Combined") && !isVid ? "vid" : "" }, `<figure><div class="frame">${media}</div><figcaption>${s[0]}</figcaption></figure>`));
     });
     $("#flowSec").hidden = !steps.length;
+  }
+
+  function renderCraft(b) {
+    const p = b.process || {};
     const draws = $("#draws"); draws.innerHTML = "";
     (p.drawings || []).forEach(d => {
       const btn = el("button", { class: "draw", "aria-label": `${d.name}: switch between original and AI version` },
@@ -71,5 +76,6 @@
   clip.addEventListener("play", () => paint(active, true));
   clip.addEventListener("pause", () => paint(active, false));
   clip.addEventListener("ended", () => paint(active, false));
+  renderFlow();
   if (BOOKS[0]) renderCraft(BOOKS[0]);
 })();
