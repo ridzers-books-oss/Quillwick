@@ -418,3 +418,8 @@ body.sheet-open{overflow:hidden}
   .stage-ctl .main{width:3.9rem;height:3.9rem}
   .stage.playing:not(.show) .stage-ctl{opacity:0;pointer-events:none}
 }
+
+/* ===== craft: drawings and voices scroll up and down inside their own box ===== */
+#draws,#voices{overflow-y:auto;padding-right:.5rem;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+#draws{max-height:min(34rem,70vh);grid-auto-rows:max-content}
+#voices{max-height:min(26rem,60vh);grid-auto-rows:max-content}
