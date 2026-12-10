@@ -11,17 +11,36 @@
     { id: "forest",  name: "Forest",  h: 138, ah: 78,  c: "#58c27d" },
     { id: "rose",    name: "Rose",    h: 326, ah: 346, c: "#d46aa8" }
   ];
-  // one line icon per accent, matching its name (stroke = the accent colour)
-  const I = d => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${d}</svg>`;
+  // cartoon cut-gem icon per accent: dark rim facets lit from the top-left, a bright table and glints
+  function gem(pts, h, sat) {
+    const P = pts.map(([x, y]) => [12 + x, 12 + y]), n = P.length;
+    const T = P.map(([x, y]) => [12 + (x - 12) * .6, 12 + (y - 12) * .6 - .3]);
+    const f = a => a.map(p => p[0].toFixed(2) + "," + p[1].toFixed(2)).join(" ");
+    const hs = `${h} ${sat}%`;
+    let facets = "";
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n, mx = (P[i][0] + P[j][0]) / 2 - 12, my = (P[i][1] + P[j][1]) / 2 - 12, d = Math.hypot(mx, my) || 1;
+      const lit = (-.6 * mx - .8 * my) / d;                       // light from the top-left
+      facets += `<polygon points="${f([P[i], P[j], T[j], T[i]])}" fill="hsl(${hs} ${(41 + 19 * lit).toFixed(0)}%)" stroke="hsl(${hs} 16%)" stroke-width=".45"/>`;
+    }
+    return `<svg class="gem" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <polygon points="${f(P)}" fill="hsl(${hs} 30%)"/>${facets}
+      <polygon points="${f(T)}" fill="hsl(${hs} 54%)" stroke="hsl(${hs} 16%)" stroke-width=".45"/>
+      <circle cx="13.6" cy="13.2" r="3.4" fill="#fff" opacity=".13"/>
+      <path d="M9 13.4l4.2-4.2M10.4 15.2l4.6-4.6" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".45" fill="none"/>
+      <polygon points="${f(P)}" fill="none" stroke="hsl(${hs} 14%)" stroke-width=".9" stroke-linejoin="round"/>
+      <path d="M8 16.6l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5z" fill="#fff" opacity=".9" stroke="none"/></svg>`;
+  }
+  const poly = (n, rx, ry, rot = -90) => Array.from({ length: n }, (_, i) => { const a = (rot + i * 360 / n) * Math.PI / 180; return [rx * Math.cos(a), ry * Math.sin(a)]; });
   const ICONS = {
-    jade:    I('<path d="M12 2.5v3"/><path class="f" fill-rule="evenodd" d="M12 5.5a5.5 5.5 0 1 1 0 11a5.5 5.5 0 1 1 0-11zM12 9a2 2 0 1 0 0 4a2 2 0 1 0 0-4z"/><circle class="s" cx="12" cy="7.2" r=".6"/><circle class="s" cx="15.8" cy="11" r=".6"/><circle class="s" cx="8.2" cy="11" r=".6"/><circle class="s" cx="12" cy="14.8" r=".6"/><path d="M12 16.5v1.7"/><path class="f" d="M10.4 18.2h3.2l-.5 3.3h-2.2z"/>'),
-    amber:   I('<path class="f" d="M12 2.8c3.4 4.2 6.2 7.4 6.2 11a6.2 6.2 0 0 1-12.4 0c0-3.6 2.8-6.8 6.2-11z"/><path d="M9 13.4a3.3 3.3 0 0 0 1.6 3.3"/><path d="M13 11.4c1.6.3 2.3 1.6 1.9 3-1.5-.1-2.3-1.3-1.9-3zM13.7 12.6l1 1.7"/>'),
-    crimson: I('<path class="f" d="M12 2l1.6 2.4V14h-3.2V4.4z"/><path d="M12 4.8V13"/><path class="f" d="M7 14.2c1.7-.9 3.3-.9 5 .3 1.7-1.2 3.3-1.2 5-.3l-1 1.3H8z"/><path d="M12 15.5v3.5"/><circle cx="12" cy="20.2" r="1.1"/><path d="M12.9 20.8c1.3.5 1.9 1.4 2.1 2.6"/>'),
-    violet:  I('<path class="f" d="M7 11.5a3.5 3.5 0 0 1-.4-7 4.6 4.6 0 0 1 8.7-.9A3.7 3.7 0 1 1 17 11.5z"/><path class="f" d="M12.6 11.5l-3.2 5h2.8l-1.4 5.5 5-7h-2.9l1.6-3.5z"/>'),
-    azure:   I('<path d="M2.5 18.5c2.4-.2 3.6-2 4.2-4.6C7.8 8.7 11.4 5 15.6 5c3.3 0 5.4 2.2 5.4 4.8 0 2.2-1.6 3.6-3.4 3.6-1.6 0-2.7-1.1-2.7-2.5 0-1.1.7-1.9 1.7-2.1"/><path d="M8.6 15.6c.8-3.4 3.2-6.3 6.6-6.8"/><path d="M2.5 21c1.5 0 2.3-1.2 4.4-1.2s2.9 1.2 4.4 1.2 2.3-1.2 4.4-1.2 2.9 1.2 4.4 1.2"/><circle class="s" cx="20" cy="15.8" r=".7"/><circle class="s" cx="21.5" cy="13.4" r=".5"/>'),
-    ember:   I('<path class="f" d="M12 2.5c.8 3.2-1.4 4.8-3 6.8-1.5 1.8-2.6 3.5-2.6 5.8a5.6 5.6 0 0 0 11.2 0c0-2.4-1.1-4-2.2-5.2-.2 1.4-1 2.3-2 2.6.7-3.6-.1-7.6-1.4-10z"/><path d="M12 20.4a2.6 2.6 0 0 1-2.6-2.6c0-1.4 1-2.4 2.6-3.9 1.6 1.5 2.6 2.5 2.6 3.9a2.6 2.6 0 0 1-2.6 2.6z"/><circle class="s" cx="18" cy="5" r=".8"/><circle class="s" cx="6" cy="6.6" r=".6"/>'),
-    forest:  I('<path class="f" d="M8.2 21.5V3h2.6v18.5z"/><path d="M8.2 8h2.6M8.2 13.5h2.6"/><path class="f" d="M14.4 21.5v-14h2.4v14z"/><path d="M14.4 12h2.4M14.4 17h2.4"/><path class="f" d="M10.8 8c2-2.6 4.6-3.6 8-3.4-1.8 2.4-4.4 3.5-8 3.4zM8.2 13.5C6.6 11.6 4.6 11 2.5 11.3c1.4 2 3.4 2.6 5.7 2.2zM16.8 12c1.4-1.3 3-1.6 4.7-1.2-1.2 1.5-2.8 1.9-4.7 1.2z"/>'),
-    rose:    I('<path class="f" d="M12 3.8c2.4 0 4 1.4 4.6 3.2 1.4.4 2.4 1.8 2.4 3.6 0 3.3-3 6.1-7 6.1s-7-2.8-7-6.1c0-1.8 1-3.2 2.4-3.6C8 5.2 9.6 3.8 12 3.8z"/><path d="M12 7.5c-1.8 0-3 1.2-3 2.8 0 1.5 1.3 2.6 3 2.6s3-1.1 3-2.4c0-1.1-.9-1.9-2-1.9s-1.6.8-1.6 1.5"/><path d="M12 16.7V22"/><path class="f" d="M12 19.5c1.2-1.6 2.9-2.2 4.8-1.8-1.1 1.6-2.8 2.1-4.8 1.8z"/>')
+    jade:    gem([[-4.6,-10],[4.6,-10],[8.6,-6],[8.6,6],[4.6,10],[-4.6,10],[-8.6,6],[-8.6,-6]], 160, 62),   // emerald cut
+    amber:   gem(poly(5, 10.6, 10.6).map(([x, y]) => [x, y + .9]), 36, 92),                                   // pentagon
+    crimson: gem(poly(6, 10.4, 10.4, 0), 352, 72),                                                              // hexagon ruby
+    violet:  gem(poly(6, 8.2, 10.6), 270, 58),                                                                  // tall amethyst
+    azure:   gem(poly(10, 10.4, 10.4, -72), 210, 72),                                                           // round sapphire
+    ember:   gem([[0,-10],[3,-7.4],[10,5.4],[9.4,8.4],[-9.4,8.4],[-10,5.4],[-3,-7.4]], 22, 88),               // trillion
+    forest:  gem([[-6.4,-9.4],[6.4,-9.4],[9.4,-6.4],[9.4,6.4],[6.4,9.4],[-6.4,9.4],[-9.4,6.4],[-9.4,-6.4]], 135, 55), // cushion
+    rose:    gem([[0,-5.6],[4.4,-9.8],[8.6,-8],[10,-3.6],[7,2.8],[0,10],[-7,2.8],[-10,-3.6],[-8.6,-8],[-4.4,-9.8]], 330, 62) // heart
   };
   const get = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
   const put = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
@@ -92,7 +111,7 @@
     const wopts = [...wheel.querySelectorAll(".wopt")], wname = wheel.querySelector(".wname");
     applyAccent(preset());
 
-    let lastType = "mouse", press = null, skipClick = false, geo = null;
+    let lastType = "mouse", press = null, geo = null;
     const buzz = () => { try { navigator.vibrate && navigator.vibrate(8); } catch (_) {} };
     const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
     function showSel(i) {
@@ -135,7 +154,8 @@
     btn.addEventListener("pointerdown", e => {
       lastType = e.pointerType || "mouse";
       if (e.button && e.button > 0) return;
-      press = { x: e.clientX, y: e.clientY, wheel: false, sel: -1, type: lastType };
+      const orb = e.target.closest && e.target.closest(".orb"); // read before capture changes the target
+      press = { x: e.clientX, y: e.clientY, wheel: false, sel: -1, type: lastType, orb: orb && orb.dataset.id };
       try { btn.setPointerCapture(e.pointerId); } catch (_) {}
       press.timer = setTimeout(openWheel, 260);
     });
@@ -147,23 +167,19 @@
     btn.addEventListener("pointerup", () => {
       if (!press) return;
       const p = press; press = null; clearTimeout(p.timer);
-      if (p.wheel) { if (p.sel >= 0) pickAccent(PRESETS[p.sel].id); closeWheel(); skipClick = true; setTimeout(() => { skipClick = false; }, 400); }
-      else if (p.type !== "mouse") toggleMode(); // a quick tap on the yin-yang flips day and night
+      if (p.wheel) { if (p.sel >= 0) pickAccent(PRESETS[p.sel].id); closeWheel(); }
+      else if (p.orb) pickAccent(p.orb);          // tap / click an orb: change colour
+      else {                                       // tap / click the yin-yang: flip day and night
+        const r = btn.getBoundingClientRect();
+        if (Math.hypot(p.x - (r.left + r.width / 2), p.y - (r.top + r.height / 2)) < r.width * 0.34) toggleMode();
+      }
     });
     const cancel = () => { if (!press) return; clearTimeout(press.timer); press = null; closeWheel(); };
     btn.addEventListener("pointercancel", cancel);
     window.addEventListener("blur", cancel);
 
-    // mouse and keyboard: click an orb to change colour, click the yin-yang to flip day and night
-    btn.addEventListener("click", e => {
-      if (skipClick) { skipClick = false; return; }     // the wheel just picked
-      if (e.detail === 0) return toggleMode();          // Enter / Space
-      if (lastType !== "mouse") return;                  // touch is handled above
-      const orb = e.target.closest && e.target.closest(".orb");
-      if (orb) return pickAccent(orb.dataset.id);
-      const r = btn.getBoundingClientRect();
-      if (Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)) < r.width * 0.34) toggleMode();
-    });
+    // keyboard: Enter / Space flips day and night (mouse and touch are handled on pointerup above)
+    btn.addEventListener("click", e => { if (e.detail === 0) toggleMode(); });
     btn.addEventListener("keydown", e => {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
       e.preventDefault();
