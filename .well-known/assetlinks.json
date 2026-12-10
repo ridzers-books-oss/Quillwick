@@ -3,6 +3,6 @@
       "target": {
         "namespace": "android_app",
         "package_name": "dev.workers.toonshelf.quillwick.twa",
-        "sha256_cert_fingerprints": ["34:07:37:98:F7:C7:CB:C9:9A:C3:7C:82:AC:B8:16:1B:47:4B:3D:C3:A2:8D:F2:AD:9F:24:D5:D9:D1:90:EF:A5"]
+        "sha256_cert_fingerprints": ["8F:47:D7:0C:1A:D9:47:C7:FF:68:EE:8E:8B:B8:6B:C2:E0:A4:40:D1:66:30:FA:2A:D2:34:A6:FC:22:40:A6:2D"]
       }
     }]
