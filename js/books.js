@@ -1,5 +1,5 @@
 /* ===== SITE SETTINGS ===== */
-window.SITE = { discord: "https://discord.gg/YOUR-INVITE-CODE", booksDir: "assets/books/" };
+window.SITE = { discord: "https://discord.gg/EMRrPvdFbs", booksDir: "assets/books/" };
 
 /* ===== LIBRARY LOADER =====
    Every book is a folder in assets/books/ (e.g. assets/books/demo/). The site reads these
@@ -7,7 +7,8 @@ window.SITE = { discord: "https://discord.gg/YOUR-INVITE-CODE", booksDir: "asset
 
      book.txt      title, author, cover, artwork, "ch1: Chapter title", ...
      audio.txt     ch1: link.mp3          (one per chapter)
-     scenes.txt    ch1: link.mp4 / .gif / .webp / .svg   (.mp4/.webm play as video)
+     scenes.txt    ch1: link.mp4 / .gif / .webp / .svg   (.mp4/.webm play as video, kept in step
+                   with the audio; put "video:" before a link with no file extension)
      text.txt      ch1: a paragraph       (captions; repeat the key for more)
      music.txt     Song name: link.mp3
      voices.txt    name: link.wav | role | sample line | face image
@@ -25,6 +26,10 @@ window.SITE = { discord: "https://discord.gg/YOUR-INVITE-CODE", booksDir: "asset
   "use strict";
   const FILES = ["book", "audio", "scenes", "text", "music", "voices", "process", "drawings"];
   const VIDEO = /\.(mp4|webm|mov|m4v)(\?|#|$)/i;
+  // a scenes.txt link can be forced to play as video with "video:" (for links without a file extension)
+  const FORCE_VIDEO = /^video\s*:\s*/i;
+  // archive.org "details/<item>/download/<item>/<file>" pages are not files; use the real download link
+  const fixLink = u => u.replace(/^(https?:\/\/archive\.org)\/details\/[^/]+\/download\//i, "$1/download/");
 
   // "key: value" lines; a bare "https://..." line (no key) is numbered in order
   function parse(txt) {
@@ -96,12 +101,14 @@ window.SITE = { discord: "https://discord.gg/YOUR-INVITE-CODE", booksDir: "asset
     const count = Math.max(0, ...[audio, scenes, titles, texts].flatMap(o => Object.keys(o).map(Number)));
     const chapters = [];
     for (let n = 1; n <= count; n++) {
-      const scene = abs(scenes[n]);
+      const forced = FORCE_VIDEO.test(scenes[n] || "");
+      const scene = fixLink(abs((scenes[n] || "").replace(FORCE_VIDEO, "")));
+      const isVideo = forced || VIDEO.test(scene);
       chapters.push({
         title: titles[n] || `Chapter ${n}`,
         audio: abs(audio[n]),
-        scene: VIDEO.test(scene) ? "" : scene,
-        video: VIDEO.test(scene) ? scene : "",
+        scene: isVideo ? "" : scene,
+        video: isVideo ? scene : "",
         text: texts[n] || []
       });
     }
