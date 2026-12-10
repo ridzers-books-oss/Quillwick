@@ -1,4 +1,0 @@
-# name: my drawing | AI version
-lin-feng: process/linfeng-orig.svg | process/linfeng-ai.svg
-elder-mo: process/elder-mo-orig.svg | process/elder-mo-ai.svg
-xue-yao: process/xue-yao-orig.svg | process/xue-yao-ai.svg
