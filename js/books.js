@@ -1,7 +1,9 @@
 /* ===== SITE SETTINGS ===== */
 window.SITE = {
-  discord: "https://discord.gg/EMRrPvdFbs",
+  discord: "https://discord.gg/YOUR-INVITE-CODE",
   booksDir: "assets/books/",
+  // Link to the app version (e.g. your GitHub release or a file on your site). Leave "" to hide the download button.
+  appDownload: "https://github.com/YOUR-NAME/Quillwick/releases/latest",
   // Shared music: this track is the default background music for EVERY book. Listeners can also upload their own.
   // Change the link, or add more { name, src } entries.
   music: [{ name: "Mist Pavilion (default)", src: "assets/books/demo/music/mist-pavilion.wav" }]
