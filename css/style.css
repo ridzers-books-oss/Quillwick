@@ -434,9 +434,11 @@ body.sheet-open{overflow:hidden}
 #draws{max-height:min(34rem,70vh);grid-auto-rows:max-content}
 #voices{max-height:min(26rem,60vh);grid-auto-rows:max-content}
 
-/* ===== download the app (join page, desktop only) ===== */
+/* ===== download the app (join page, hidden inside the installed app) ===== */
 .appdl{display:inline-flex;align-items:center;gap:.5rem;margin:.2rem 0 .8rem;padding:.6rem 1.4rem;color:#8a2a20;border:2px solid #8a2a20;background:#fff4;border-radius:3px;text-decoration:none;font-family:var(--head);font-size:1.15rem;transition:background .2s,color .2s}
 .appdl:hover{background:#8a2a20;color:#efe3c8}
 .appdl .ic{width:1.2rem;height:1.2rem}
 .appdl-wrap{display:block}
-@media (max-width:700px){.appdl-wrap{display:none!important}}
+/* shown in normal browsers (desktop + Android); hidden inside the installed app / PWABuilder APK */
+@media (display-mode:standalone),(display-mode:fullscreen),(display-mode:minimal-ui){.appdl-wrap{display:none!important}}
+html.in-app .appdl-wrap{display:none!important}
