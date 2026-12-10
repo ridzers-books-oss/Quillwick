@@ -1,13 +1,13 @@
 # LibriVox (public domain), hosted on the Internet Archive
-ch1: https://archive.org/download/alice_wonderland_0711_librivox/alice_01_carroll_64kb.mp3
-ch2: https://archive.org/download/alice_wonderland_0711_librivox/alice_02_carroll_64kb.mp3
-ch3: https://archive.org/download/alice_wonderland_0711_librivox/alice_03_carroll_64kb.mp3
-ch4: https://archive.org/download/alice_wonderland_0711_librivox/alice_04_carroll_64kb.mp3
-ch5: https://archive.org/download/alice_wonderland_0711_librivox/alice_05_carroll_64kb.mp3
-ch6: https://archive.org/download/alice_wonderland_0711_librivox/alice_06_carroll_64kb.mp3
-ch7: https://archive.org/download/alice_wonderland_0711_librivox/alice_07_carroll_64kb.mp3
-ch8: https://archive.org/download/alice_wonderland_0711_librivox/alice_08_carroll_64kb.mp3
-ch9: https://archive.org/download/alice_wonderland_0711_librivox/alice_09_carroll_64kb.mp3
-ch10: https://archive.org/download/alice_wonderland_0711_librivox/alice_10_carroll_64kb.mp3
-ch11: https://archive.org/download/alice_wonderland_0711_librivox/alice_11_carroll_64kb.mp3
-ch12: https://archive.org/download/alice_wonderland_0711_librivox/alice_12_carroll_64kb.mp3
+ch1: https://media.soundgasm.net/sounds/787e0b655e8dd553eda8e58e40a3ad72dda8da2b.m4a
+ch2: https://media.soundgasm.net/sounds/787e0b655e8dd553eda8e58e40a3ad72dda8da2b.m4a
+ch3: https://media.soundgasm.net/sounds/787e0b655e8dd553eda8e58e40a3ad72dda8da2b.m4a
+ch4: https://media.soundgasm.net/sounds/787e0b655e8dd553eda8e58e40a3ad72dda8da2b.m4a
+ch5: https://media.soundgasm.net/sounds/787e0b655e8dd553eda8e58e40a3ad72dda8da2b.m4a
+ch6: https://media.soundgasm.net/sounds/787e0b655e8dd553eda8e58e40a3ad72dda8da2b.m4a
+ch7: https://media.soundgasm.net/sounds/787e0b655e8dd553eda8e58e40a3ad72dda8da2b.m4a
+ch8: https://media.soundgasm.net/sounds/787e0b655e8dd553eda8e58e40a3ad72dda8da2b.m4a
+ch9: https://media.soundgasm.net/sounds/787e0b655e8dd553eda8e58e40a3ad72dda8da2b.m4a
+ch10: https://media.soundgasm.net/sounds/787e0b655e8dd553eda8e58e40a3ad72dda8da2b.m4a
+ch11: https://media.soundgasm.net/sounds/787e0b655e8dd553eda8e58e40a3ad72dda8da2b.m4a
+ch12: https://media.soundgasm.net/sounds/787e0b655e8dd553eda8e58e40a3ad72dda8da2b.m4a
